@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-file-bot
+    restart: unless-stopped
+    
+    # Environment variables - EDIT THESE!
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHANNEL_ID=${TELEGRAM_CHANNEL_ID}
+      - WATCH_FOLDER=/app/uploads
+      - DOWNLOAD_FOLDER=/app/downloads
+      - NODE_ENV=production
+    
+    # Mount volumes for persistent storage
+    volumes:
+      # Upload folder - put files here to send to Telegram
+      - ./uploads:/app/uploads
+      # Download folder - files from Telegram saved here
+      - ./downloads:/app/downloads
+      # Mount .env file (alternative to environment variables above)
+      - ./.env:/app/.env:ro
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network settings
+    networks:
+      - telegram-net
+    
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 128M
+
+networks:
+  telegram-net:
+    driver: bridge

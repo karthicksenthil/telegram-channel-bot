@@ -1,0 +1,41 @@
+# Folder Structure
+
+```
+telegram-file-bot/
+│
+├── README.md                    ← Read this first!
+│
+├── .env                         ← EDIT THIS with your bot token & channel ID
+│
+├── docker-compose.yml           ← Docker configuration (don't need to edit)
+├── Dockerfile                   ← Container setup (don't need to edit)
+├── .dockerignore               ← Build optimization (don't need to edit)
+│
+├── telegram-file-bot.js        ← Bot code (don't need to edit)
+├── package.json                ← Node.js dependencies (don't need to edit)
+│
+├── uploads/                    ← PUT FILES HERE to send to Telegram
+│   └── (your files go here)
+│
+└── downloads/                  ← Files FROM Telegram saved here
+    └── (bot saves files here)
+```
+
+## What You Need to Edit
+
+**ONLY ONE FILE**: `.env`
+
+```env
+TELEGRAM_BOT_TOKEN=your_token_here
+TELEGRAM_CHANNEL_ID=@your_channel
+```
+
+## What You Need to Run
+
+**ONLY ONE COMMAND**: 
+
+```bash
+docker-compose up -d
+```
+
+That's it!

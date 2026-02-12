@@ -1,0 +1,98 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                    QUICK REFERENCE CARD                          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📖 READ FIRST
+─────────────
+00-START-HERE.md    ← Complete instructions
+
+
+🔧 SETUP (One time)
+────────────────────
+1. Install Docker:
+   curl -fsSL https://get.docker.com | sh
+   sudo usermod -aG docker $USER
+   (then log out and back in)
+
+2. Edit .env file:
+   nano .env
+   (add your bot token and channel ID)
+
+3. Start bot:
+   docker-compose up -d
+
+
+⚡ DAILY COMMANDS
+─────────────────
+Start bot:      docker-compose up -d
+Stop bot:       docker-compose down
+View logs:      docker-compose logs -f
+Restart bot:    docker-compose restart
+Check status:   docker-compose ps
+
+
+📤 UPLOAD FILES
+───────────────
+cp /path/to/file.pdf uploads/
+→ Bot sends to Telegram channel
+
+
+📥 DOWNLOAD FILES
+─────────────────
+Post media in Telegram channel
+→ Bot saves to downloads/ folder
+
+
+📁 FILE LOCATIONS
+─────────────────
+uploads/     ← Put files here to upload
+downloads/   ← Downloaded files appear here
+
+
+🔑 CONFIGURATION
+────────────────
+.env file contains:
+- TELEGRAM_BOT_TOKEN (from @BotFather)
+- TELEGRAM_CHANNEL_ID (your channel @name or -ID)
+
+
+🆘 TROUBLESHOOTING
+──────────────────
+Bot won't start:
+  docker-compose logs
+
+Configuration wrong:
+  1. Edit .env
+  2. docker-compose restart
+
+Start fresh:
+  docker-compose down
+  docker-compose build --no-cache
+  docker-compose up -d
+
+
+✅ VERIFY IT'S WORKING
+───────────────────────
+1. Check logs:    docker-compose logs -f
+2. Upload test:   echo "test" > uploads/test.txt
+3. Check channel: File should appear in Telegram
+4. Download test: Post photo in channel
+5. Check folder:  ls -la downloads/
+
+
+📊 FOLDER STRUCTURE
+───────────────────
+telegram-file-bot/
+├── 00-START-HERE.md         ← Instructions
+├── QUICK-REFERENCE.txt      ← This file
+├── STRUCTURE.txt            ← Folder diagram
+├── .env                     ← Your config
+├── docker-compose.yml       ← Docker setup
+├── Dockerfile              
+├── telegram-file-bot.js    
+├── package.json            
+├── uploads/                 ← Upload from here
+└── downloads/               ← Download to here
+
+
+That's all you need to know! 🚀

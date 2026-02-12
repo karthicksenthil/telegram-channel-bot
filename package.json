@@ -1,0 +1,29 @@
+{
+  "name": "telegram-file-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot that monitors a folder and sends new files to a channel",
+  "main": "telegram-file-bot.js",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "start": "node telegram-file-bot.js",
+    "dev": "nodemon telegram-file-bot.js",
+    "test": "node test-bot.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "file-watcher",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
